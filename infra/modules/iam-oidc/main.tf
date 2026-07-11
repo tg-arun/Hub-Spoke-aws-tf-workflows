@@ -53,8 +53,7 @@ resource "aws_iam_role" "terraform" {
   tags               = var.tags
 }
 
-# tfsec:ignore:aws-iam-no-policy-wildcards -- this role manages the entire hub/spoke
-# network stack; most EC2/ELB/ECS/Logs actions don't support resource-level ARNs
+# tfsec:ignore:aws-iam-no-policy-wildcards -- manages the whole hub/spoke network stack, most actions here don't support resource-level ARNs
 data "aws_iam_policy_document" "terraform_permissions" {
   statement {
     sid    = "StateBackend"
@@ -144,9 +143,7 @@ resource "aws_iam_role" "deploy" {
   tags               = var.tags
 }
 
-# tfsec:ignore:aws-iam-no-policy-wildcards -- ecs:RegisterTaskDefinition and the
-# describe/list actions here don't support resource-level scoping; UpdateService
-# itself is scoped separately in the EcsUpdateServiceScoped statement below
+# tfsec:ignore:aws-iam-no-policy-wildcards -- RegisterTaskDefinition and describe/list actions don't support resource-level scoping; UpdateService is scoped separately below
 data "aws_iam_policy_document" "deploy_permissions" {
   statement {
     sid       = "EcrAuth"

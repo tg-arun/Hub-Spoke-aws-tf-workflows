@@ -109,6 +109,20 @@ data "aws_iam_policy_document" "terraform_permissions" {
     resources = ["arn:aws:iam::${data.aws_caller_identity.current.account_id}:oidc-provider/token.actions.githubusercontent.com"]
   }
   statement {
+    sid    = "SelfRoleManagement"
+    effect = "Allow"
+    actions = [
+      "iam:GetRole",
+      "iam:TagRole",
+      "iam:PutRolePolicy",
+      "iam:GetRolePolicy",
+      "iam:DeleteRolePolicy",
+      "iam:ListRolePolicies",
+      "iam:ListAttachedRolePolicies",
+    ]
+    resources = [aws_iam_role.terraform.arn, aws_iam_role.deploy.arn]
+  }
+  statement {
     sid       = "EcrRepoManagement"
     effect    = "Allow"
     actions   = ["ecr:CreateRepository", "ecr:DeleteRepository", "ecr:DescribeRepositories", "ecr:TagResource", "ecr:SetRepositoryPolicy", "ecr:GetRepositoryPolicy"]

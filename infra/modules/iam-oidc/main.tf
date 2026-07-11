@@ -101,8 +101,7 @@ data "aws_iam_policy_document" "terraform_permissions" {
     sid       = "EcrRepoManagement"
     effect    = "Allow"
     actions   = ["ecr:CreateRepository", "ecr:DeleteRepository", "ecr:DescribeRepositories", "ecr:TagResource", "ecr:SetRepositoryPolicy", "ecr:GetRepositoryPolicy"]
-    resources = 
-    var.ecr_repository_arns
+    resources = var.ecr_repository_arns
   }
 }
 

@@ -9,10 +9,10 @@ terraform {
   }
 
   backend "s3" {
-    bucket         = "hub-spoke-ecs-demo-tfstate-629624132734" # replace ACCOUNT_ID after running bootstrap
-    key            = "env/dev/spoke/terraform.tfstate"
+    bucket         = "hub-spoke-demo-tfstate-629624132734" # replace after running infra/bootstrap
+    key            = "hub/terraform.tfstate"
     region         = "us-east-1"
-    dynamodb_table = "hub-spoke-ecs-demo-tfstate-lock"
+    dynamodb_table = "hub-spoke-demo-tfstate-lock"
     encrypt        = true
   }
 }

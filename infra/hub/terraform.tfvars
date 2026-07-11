@@ -1,5 +1,5 @@
-region      = "ap-south-1"
-project     = "platform"
+region  = "ap-south-1"
+project = "platform"
 
 hub_cidr_block              = "10.0.0.0/16"
 azs                         = ["ap-south-1a", "ap-south-1b"]

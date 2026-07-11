@@ -61,10 +61,10 @@ variable "services" {
       }
   EOT
   type = map(object({
-    path_pattern       = string
-    container_port     = number
-    health_check_path  = string
-    priority            = number
+    path_pattern      = string
+    container_port    = number
+    health_check_path = string
+    priority          = number
   }))
 }
 

@@ -35,14 +35,14 @@ locals {
 module "hub_vpc" {
   source = "../modules/vpc"
 
-  name                      = local.name_prefix
-  cidr_block                = var.hub_cidr_block
-  azs                       = var.azs
-  create_public_subnets     = true
-  public_subnet_cidrs       = var.public_subnet_cidrs
-  private_app_subnet_cidrs  = []
-  tgw_attach_subnet_cidrs   = var.hub_tgw_attach_subnet_cidrs
-  enable_nat_gateway        = false # Hub reaches the internet directly via its IGW, no NAT needed
+  name                     = local.name_prefix
+  cidr_block               = var.hub_cidr_block
+  azs                      = var.azs
+  create_public_subnets    = true
+  public_subnet_cidrs      = var.public_subnet_cidrs
+  private_app_subnet_cidrs = []
+  tgw_attach_subnet_cidrs  = var.hub_tgw_attach_subnet_cidrs
+  enable_nat_gateway       = false # Hub reaches the internet directly via its IGW, no NAT needed
 
   tags = var.tags
 }
@@ -84,8 +84,8 @@ module "iam_oidc" {
   github_org                 = var.github_org
   github_repo                = var.github_repo
 
-  terraform_role_name = "gha-terraform-role"
-  deploy_role_name    = "gha-deploy-role"
+  terraform_role_name    = "gha-terraform-role"
+  deploy_role_name       = "gha-deploy-role"
   terraform_allowed_refs = ["ref:refs/heads/main", "pull_request"]
 
   state_bucket_arn     = local.state_bucket_arn

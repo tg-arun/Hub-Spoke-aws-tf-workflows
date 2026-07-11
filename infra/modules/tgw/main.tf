@@ -2,12 +2,12 @@
 # attachments (so adding another spoke later is just a new map entry).
 
 resource "aws_ec2_transit_gateway" "this" {
-  description                    = "${var.name} hub-spoke transit gateway"
-  amazon_side_asn                = var.amazon_side_asn
-  auto_accept_shared_attachments = "disable"
+  description                     = "${var.name} hub-spoke transit gateway"
+  amazon_side_asn                 = var.amazon_side_asn
+  auto_accept_shared_attachments  = "disable"
   default_route_table_association = "disable"
   default_route_table_propagation = "disable"
-  dns_support                    = "enable"
+  dns_support                     = "enable"
   vpn_ecmp_support                = "enable"
 
   tags = merge(var.tags, {
@@ -27,11 +27,11 @@ resource "aws_ec2_transit_gateway_route_table" "this" {
 
 resource "aws_ec2_transit_gateway_vpc_attachment" "hub" {
   transit_gateway_id = aws_ec2_transit_gateway.this.id
-  vpc_id              = var.hub_vpc_id
-  subnet_ids          = var.hub_tgw_subnet_ids
+  vpc_id             = var.hub_vpc_id
+  subnet_ids         = var.hub_tgw_subnet_ids
 
   transit_gateway_default_route_table_association = false
-  transit_gateway_default_route_table_propagation  = false
+  transit_gateway_default_route_table_propagation = false
 
   tags = merge(var.tags, {
     Name = "${var.name}-hub-attachment"
@@ -39,7 +39,7 @@ resource "aws_ec2_transit_gateway_vpc_attachment" "hub" {
 }
 
 resource "aws_ec2_transit_gateway_route_table_association" "hub" {
-  transit_gateway_attachment_id = aws_ec2_transit_gateway_vpc_attachment.hub.id
+  transit_gateway_attachment_id  = aws_ec2_transit_gateway_vpc_attachment.hub.id
   transit_gateway_route_table_id = aws_ec2_transit_gateway_route_table.this.id
 }
 
@@ -75,11 +75,11 @@ resource "aws_ec2_transit_gateway_vpc_attachment" "spoke" {
   for_each = var.spokes
 
   transit_gateway_id = aws_ec2_transit_gateway.this.id
-  vpc_id              = each.value.vpc_id
-  subnet_ids          = each.value.tgw_subnet_ids
+  vpc_id             = each.value.vpc_id
+  subnet_ids         = each.value.tgw_subnet_ids
 
   transit_gateway_default_route_table_association = false
-  transit_gateway_default_route_table_propagation  = false
+  transit_gateway_default_route_table_propagation = false
 
   tags = merge(var.tags, {
     Name = "${var.name}-${each.key}-attachment"

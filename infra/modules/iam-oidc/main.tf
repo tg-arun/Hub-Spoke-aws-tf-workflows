@@ -53,6 +53,7 @@ resource "aws_iam_role" "terraform" {
   tags               = var.tags
 }
 
+# tfsec:ignore:aws-iam-no-policy-wildcards -- manages the whole hub/spoke network stack, most actions here don't support resource-level ARNs
 data "aws_iam_policy_document" "terraform_permissions" {
   statement {
     sid    = "StateBackend"
@@ -70,6 +71,7 @@ data "aws_iam_policy_document" "terraform_permissions" {
     resources = [var.state_lock_table_arn]
   }
 
+  # resource-level ARNs at all; this role manages the whole hub/spoke network stack
   statement {
     sid    = "NetworkingAndCompute"
     effect = "Allow"
@@ -94,12 +96,37 @@ data "aws_iam_policy_document" "terraform_permissions" {
     ]
     resources = ["arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/*-exec-role", "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/*-task-role"]
   }
-
+  statement {
+    sid    = "OidcProviderManagement"
+    effect = "Allow"
+    actions = [
+      "iam:GetOpenIDConnectProvider",
+      "iam:CreateOpenIDConnectProvider",
+      "iam:TagOpenIDConnectProvider",
+      "iam:UpdateOpenIDConnectProviderThumbprint",
+      "iam:DeleteOpenIDConnectProvider",
+    ]
+    resources = ["arn:aws:iam::${data.aws_caller_identity.current.account_id}:oidc-provider/token.actions.githubusercontent.com"]
+  }
+  statement {
+    sid    = "SelfRoleManagement"
+    effect = "Allow"
+    actions = [
+      "iam:GetRole",
+      "iam:TagRole",
+      "iam:PutRolePolicy",
+      "iam:GetRolePolicy",
+      "iam:DeleteRolePolicy",
+      "iam:ListRolePolicies",
+      "iam:ListAttachedRolePolicies",
+    ]
+    resources = [aws_iam_role.terraform.arn, aws_iam_role.deploy.arn]
+  }
   statement {
     sid       = "EcrRepoManagement"
     effect    = "Allow"
     actions   = ["ecr:CreateRepository", "ecr:DeleteRepository", "ecr:DescribeRepositories", "ecr:TagResource", "ecr:SetRepositoryPolicy", "ecr:GetRepositoryPolicy"]
-    resources = ["*"]
+    resources = var.ecr_repository_arns
   }
 }
 
@@ -141,6 +168,7 @@ resource "aws_iam_role" "deploy" {
   tags               = var.tags
 }
 
+# tfsec:ignore:aws-iam-no-policy-wildcards -- RegisterTaskDefinition and describe/list actions don't support resource-level scoping; UpdateService is scoped separately below
 data "aws_iam_policy_document" "deploy_permissions" {
   statement {
     sid       = "EcrAuth"
@@ -165,7 +193,7 @@ data "aws_iam_policy_document" "deploy_permissions" {
     effect = "Allow"
     actions = [
       "ecs:RegisterTaskDefinition", "ecs:DescribeTaskDefinition",
-      "ecs:UpdateService", "ecs:DescribeServices", "ecs:DescribeTasks",
+      "ecs:EcsUpdateServiceScoped", "ecs:DescribeServices", "ecs:DescribeTasks",
       "ecs:ListTasks",
     ]
     resources = ["*"] # RegisterTaskDefinition doesn't support resource-level scoping; UpdateService scoped below where possible

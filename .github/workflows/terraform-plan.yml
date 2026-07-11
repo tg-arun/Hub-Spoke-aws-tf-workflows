@@ -19,6 +19,7 @@ jobs:
   plan:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         stack: [hub, spoke]
     defaults:
@@ -44,11 +45,13 @@ jobs:
 
       - run: terraform validate
 
-      - name: tfsec
-        uses: aquasecurity/tfsec-action@v1.0.3
-        with:
-          working_directory: infra/${{ matrix.stack }}
+      - name: Install tfsec
+        run: |
+          curl -sL https://github.com/aquasecurity/tfsec/releases/download/v1.28.14/tfsec-linux-amd64 -o /usr/local/bin/tfsec
+          chmod +x /usr/local/bin/tfsec
 
+      - name: tfsec
+        run: tfsec .
       - name: Terraform plan
         run: terraform plan -input=false -no-color -out=tfplan | tee plan_output.txt
 

@@ -2,6 +2,7 @@
 # target groups point at ECS task IPs living in the Spoke VPC, reachable
 # because of the TGW routes.
 
+# tfsec:ignore:aws-ec2-no-public-ingress-sgr -- this is the intentional public entrypoint
 resource "aws_security_group" "alb" {
   name        = "${var.name}-alb-sg"
   description = "Allows inbound HTTP/HTTPS from the internet to the Hub ALB."
@@ -39,6 +40,7 @@ resource "aws_security_group" "alb" {
   })
 }
 
+# tfsec:ignore:aws-elb-alb-not-public -- this IS the public hub entrypoint by design
 resource "aws_lb" "this" {
   name               = var.name
   internal           = var.internal
@@ -47,7 +49,7 @@ resource "aws_lb" "this" {
   subnets            = var.public_subnet_ids
 
   enable_deletion_protection = false # set true for prod environments
-
+  drop_invalid_header_fields = true
   dynamic "access_logs" {
     for_each = var.enable_access_logs ? [1] : []
     content {
@@ -61,6 +63,7 @@ resource "aws_lb" "this" {
   })
 }
 
+# tfsec:ignore:aws-elb-http-not-used -- no domain/ACM cert available for this exercise
 resource "aws_lb_listener" "http" {
   load_balancer_arn = aws_lb.this.arn
   port              = 80

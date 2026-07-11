@@ -22,3 +22,4 @@ tags = {
   Environment = "dev"
   ManagedBy   = "terraform"
 }
+# verifying CI/CD OIDC auth

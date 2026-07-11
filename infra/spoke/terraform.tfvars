@@ -1,8 +1,8 @@
-region  = "us-east-1"
+region  = "ap-south-1"
 project = "platform"
 
 spoke_cidr_block              = "10.1.0.0/16"
-azs                           = ["us-east-1a", "us-east-1b"]
+azs                           = ["ap-south-1a", "ap-south-1b"]
 spoke_public_subnet_cidrs     = ["10.1.0.0/24", "10.1.1.0/24"]
 private_app_subnet_cidrs      = ["10.1.2.0/24", "10.1.3.0/24"]
 spoke_tgw_attach_subnet_cidrs = ["10.1.10.0/28", "10.1.10.16/28"]

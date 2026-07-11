@@ -122,10 +122,28 @@ data "aws_iam_policy_document" "terraform_permissions" {
     ]
     resources = [aws_iam_role.terraform.arn, aws_iam_role.deploy.arn]
   }
+
+  statement {
+    sid    = "ServiceLinkedRoles"
+    effect = "Allow"
+    actions = [
+      "iam:CreateServiceLinkedRole",
+      "iam:GetRole",
+    ]
+    resources = ["arn:aws:iam::*:role/aws-service-role/*"]
+    condition {
+      test     = "StringEquals"
+      variable = "iam:AWSServiceName"
+      values = [
+        "ecs.amazonaws.com",
+        "elasticloadbalancing.amazonaws.com",
+      ]
+    }
+  }
   statement {
     sid       = "EcrRepoManagement"
     effect    = "Allow"
-    actions   = ["ecr:CreateRepository", "ecr:DeleteRepository", "ecr:DescribeRepositories", "ecr:TagResource", "ecr:SetRepositoryPolicy", "ecr:GetRepositoryPolicy"]
+    actions   = ["ecr:CreateRepository", "ecr:ListTagsForResource", "ecr:DeleteRepository", "ecr:DescribeRepositories", "ecr:TagResource", "ecr:SetRepositoryPolicy", "ecr:GetRepositoryPolicy"]
     resources = var.ecr_repository_arns
   }
 }

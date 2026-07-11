@@ -49,12 +49,14 @@ resource "aws_ec2_transit_gateway_route_table_propagation" "hub" {
 }
 
 # Routes in the Hub's own VPC route tables pointing spoke CIDRs at the TGW.
+# Routes in the Hub's own VPC route tables pointing spoke CIDRs at the TGW.
+# Routes in the Hub's own VPC route tables pointing spoke CIDRs at the TGW.
 resource "aws_route" "hub_to_spoke" {
   for_each = {
     for pair in flatten([
       for spoke_name, spoke in var.spokes : [
-        for rt_id in var.hub_route_table_ids : {
-          key        = "${spoke_name}-${rt_id}"
+        for idx, rt_id in var.hub_route_table_ids : {
+          key        = "${spoke_name}-${idx}"
           rt_id      = rt_id
           cidr_block = spoke.cidr_block
         }
@@ -102,12 +104,14 @@ resource "aws_ec2_transit_gateway_route_table_propagation" "spoke" {
 
 # Routes in each Spoke's VPC route table(s) pointing the Hub CIDR at the TGW
 # (this is what lets the Hub ALB reach ECS task IPs registered in the Spoke).
+# Routes in each Spoke's VPC route table(s) pointing the Hub CIDR at the TGW
+# (this is what lets the Hub ALB reach ECS task IPs registered in the Spoke).
 resource "aws_route" "spoke_to_hub" {
   for_each = {
     for pair in flatten([
       for spoke_name, spoke in var.spokes : [
-        for rt_id in spoke.route_table_ids : {
-          key   = "${spoke_name}-${rt_id}"
+        for idx, rt_id in spoke.route_table_ids : {
+          key   = "${spoke_name}-${idx}"
           rt_id = rt_id
         }
       ]
@@ -120,3 +124,4 @@ resource "aws_route" "spoke_to_hub" {
 
   depends_on = [aws_ec2_transit_gateway_vpc_attachment.spoke]
 }
+

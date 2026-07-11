@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 env:
-  AWS_REGION: us-east-1
+  AWS_REGION: ap-south-1
   ECR_REPOSITORY: platform-service-a
   ECS_CLUSTER: platform-spoke-cluster
   ECS_SERVICE: platform-service-a

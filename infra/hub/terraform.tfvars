@@ -1,8 +1,8 @@
-region      = "us-east-1"
+region      = "ap-south-1"
 project     = "platform"
 
 hub_cidr_block              = "10.0.0.0/16"
-azs                         = ["us-east-1a", "us-east-1b"]
+azs                         = ["ap-south-1a", "ap-south-1b"]
 public_subnet_cidrs         = ["10.0.0.0/24", "10.0.1.0/24"]
 hub_tgw_attach_subnet_cidrs = ["10.0.10.0/28", "10.0.10.16/28"]
 

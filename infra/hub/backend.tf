@@ -11,7 +11,7 @@ terraform {
   backend "s3" {
     bucket         = "hub-spoke-demo-tfstate-629624132734" # replace after running infra/bootstrap
     key            = "hub/terraform.tfstate"
-    region         = "us-east-1"
+    region         = "ap-south-1"
     dynamodb_table = "hub-spoke-demo-tfstate-lock"
     encrypt        = true
   }

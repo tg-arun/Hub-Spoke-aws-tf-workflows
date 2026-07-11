@@ -45,10 +45,13 @@ jobs:
 
       - run: terraform validate
 
+      - name: Install tfsec
+        run: |
+          curl -sL https://github.com/aquasecurity/tfsec/releases/download/v1.28.14/tfsec-linux-amd64 -o /usr/local/bin/tfsec
+          chmod +x /usr/local/bin/tfsec
+
       - name: tfsec
-        uses: aquasecurity/tfsec-action@v1.0.3
-        with:
-          working_directory: infra/${{ matrix.stack }}
+        run: tfsec .
       - name: Terraform plan
         run: terraform plan -input=false -nso-color -out=tfplan | tee plan_output.txt
 

@@ -28,8 +28,8 @@ locals {
     "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/${var.project}-service-b-task-role",
   ]
 
-  state_bucket_arn     = "arn:aws:s3:::${var.project}-tfstate-${data.aws_caller_identity.current.account_id}"
-  state_lock_table_arn = "arn:aws:dynamodb:${var.region}:${data.aws_caller_identity.current.account_id}:table/${var.project}-tfstate-lock"
+  state_bucket_arn     = "arn:aws:s3:::${var.tfstate_bucket_name}"
+  state_lock_table_arn = "arn:aws:dynamodb:${var.region}:${data.aws_caller_identity.current.account_id}:table/${var.tfstate_lock_table_name}"
 }
 
 module "hub_vpc" {

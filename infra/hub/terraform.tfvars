@@ -17,6 +17,9 @@ github_repo = "arun-aws-iac-assessment"
 create_oidc_provider       = true
 existing_oidc_provider_arn = ""
 
+tfstate_bucket_name      = "hub-spoke-demo-tfstate-629624132734"
+tfstate_lock_table_name  = "hub-spoke-demo-tfstate-lock"
+
 tags = {
   Project     = "hub-spoke-demo"
   Environment = "dev"

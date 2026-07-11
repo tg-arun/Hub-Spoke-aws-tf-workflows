@@ -114,8 +114,8 @@ resource "aws_ecs_service" "this" {
 
   load_balancer {
     target_group_arn = var.target_group_arn
-    container_name    = var.name
-    container_port    = var.container_port
+    container_name   = var.name
+    container_port   = var.container_port
   }
 
   health_check_grace_period_seconds = 30

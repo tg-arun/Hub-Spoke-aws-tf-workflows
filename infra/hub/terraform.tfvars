@@ -1,5 +1,5 @@
-region      = "ap-south-1"
-project     = "platform"
+region  = "ap-south-1"
+project = "platform"
 
 hub_cidr_block              = "10.0.0.0/16"
 azs                         = ["ap-south-1a", "ap-south-1b"]
@@ -16,6 +16,9 @@ github_repo = "arun-aws-iac-assessment"
 
 create_oidc_provider       = true
 existing_oidc_provider_arn = ""
+
+tfstate_bucket_name      = "hub-spoke-demo-tfstate-629624132734"
+tfstate_lock_table_name  = "hub-spoke-demo-tfstate-lock"
 
 tags = {
   Project     = "hub-spoke-demo"

@@ -8,8 +8,8 @@ data "aws_caller_identity" "current" {}
 resource "aws_iam_openid_connect_provider" "github" {
   count = var.create_oidc_provider ? 1 : 0
 
-  url             = "https://token.actions.githubusercontent.com"
-  client_id_list  = ["sts.amazonaws.com"]
+  url            = "https://token.actions.githubusercontent.com"
+  client_id_list = ["sts.amazonaws.com"]
   # Thumbprint is validated by AWS automatically for GitHub's OIDC provider as of
   # provider versions that support it; kept here for explicitness/older provider compat.
   thumbprint_list = ["6938fd4d98bab03faadb97b34396831e3780aea1"]

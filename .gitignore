@@ -1,0 +1,29 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+plan.json
+plan_output.txt
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Do not commit real tfvars containing account-specific values if they
+# diverge from the checked-in templates with placeholders.
+*.auto.tfvars
+!*.tfvars.example
+
+# Docker / OS
+.DS_Store
+*.log
+
+# Editor
+.vscode/
+.idea/

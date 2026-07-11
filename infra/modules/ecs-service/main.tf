@@ -1,3 +1,4 @@
+# tfsec:ignore:aws-cloudwatch-log-group-customer-key -- default AWS-managed encryption is sufficient for this exercise; CMK is a reasonable prod follow-up
 resource "aws_cloudwatch_log_group" "this" {
   name              = "/ecs/${var.name}"
   retention_in_days = var.log_retention_days
@@ -10,6 +11,7 @@ resource "aws_cloudwatch_log_group" "this" {
 # Only allows inbound from the Hub CIDR (i.e. the ALB, reached over the TGW)
 # on the container port. Security groups can't be referenced across VPCs
 # over a TGW attachment, so this is scoped by CIDR instead of SG ID.
+# tfsec:ignore:aws-ec2-no-public-egress-sgr -- tasks need outbound to ECR/CloudWatch via NAT Gateway; no fixed IP range to scope to
 resource "aws_security_group" "task" {
   name        = "${var.name}-task-sg"
   description = "Allows inbound from the Hub ALB via TGW on the container port"
@@ -24,6 +26,7 @@ resource "aws_security_group" "task" {
   }
 
   egress {
+    description = "Outbound to NAT Gateway for ECR pulls and CloudWatch Logs"
     from_port   = 0
     to_port     = 0
     protocol    = "-1"

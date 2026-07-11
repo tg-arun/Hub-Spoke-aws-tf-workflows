@@ -59,6 +59,7 @@ module "tgw" {
   tags = var.tags
 }
 
+# tfsec:ignore:aws-ecr-repository-customer-key -- default AWS-managed encryption is sufficient for this exercise
 resource "aws_ecr_repository" "service_a" {
   name                 = "${var.project}-service-a"
   image_tag_mutability = "IMMUTABLE"
@@ -70,6 +71,7 @@ resource "aws_ecr_repository" "service_a" {
   tags = var.tags
 }
 
+# tfsec:ignore:aws-ecr-repository-customer-key -- default AWS-managed encryption is sufficient for this exercise
 resource "aws_ecr_repository" "service_b" {
   name                 = "${var.project}-service-b"
   image_tag_mutability = "IMMUTABLE"

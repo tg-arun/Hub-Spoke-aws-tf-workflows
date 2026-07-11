@@ -70,6 +70,8 @@ data "aws_iam_policy_document" "terraform_permissions" {
     resources = [var.state_lock_table_arn]
   }
 
+  #tfsec:ignore:aws-iam-no-policy-wildcards -- many EC2/ELB/ECS actions don't support
+  # resource-level ARNs at all; this role manages the whole hub/spoke network stack
   statement {
     sid    = "NetworkingAndCompute"
     effect = "Allow"
@@ -99,7 +101,8 @@ data "aws_iam_policy_document" "terraform_permissions" {
     sid       = "EcrRepoManagement"
     effect    = "Allow"
     actions   = ["ecr:CreateRepository", "ecr:DeleteRepository", "ecr:DescribeRepositories", "ecr:TagResource", "ecr:SetRepositoryPolicy", "ecr:GetRepositoryPolicy"]
-    resources = ["*"]
+    resources = 
+    var.ecr_repository_arns
   }
 }
 
@@ -165,7 +168,7 @@ data "aws_iam_policy_document" "deploy_permissions" {
     effect = "Allow"
     actions = [
       "ecs:RegisterTaskDefinition", "ecs:DescribeTaskDefinition",
-      "ecs:UpdateService", "ecs:DescribeServices", "ecs:DescribeTasks",
+      "ecs:EcsUpdateServiceScoped", "ecs:DescribeServices", "ecs:DescribeTasks",
       "ecs:ListTasks",
     ]
     resources = ["*"] # RegisterTaskDefinition doesn't support resource-level scoping; UpdateService scoped below where possible

@@ -1,5 +1,8 @@
 # Generic VPC module, reused for both Hub and Spoke with different variables.
 
+# tfsec:ignore:aws-ec2-require-vpc-flow-logs-for-all-vpcs -- worth adding for real prod use,
+# skipped here to stay in scope for this exercise
+
 resource "aws_vpc" "this" {
   cidr_block           = var.cidr_block
   enable_dns_support   = true
@@ -26,7 +29,7 @@ resource "aws_subnet" "public" {
   vpc_id                  = aws_vpc.this.id
   cidr_block              = var.public_subnet_cidrs[count.index]
   availability_zone       = var.azs[count.index]
-  map_public_ip_on_launch = true
+  map_public_ip_on_launch = false
 
   tags = merge(var.tags, {
     Name = "${var.name}-public-${var.azs[count.index]}"

@@ -49,7 +49,7 @@ jobs:
         with:
           working_directory: infra/${{ matrix.stack }}
       - name: Terraform plan
-        run: terraform plan -input=false -no-color -out=tfplan | tee plan_output.txt
+        run: terraform plan -input=false -nso-color -out=tfplan | tee plan_output.txt
 
       - name: Comment plan on PR
         uses: actions/github-script@v7

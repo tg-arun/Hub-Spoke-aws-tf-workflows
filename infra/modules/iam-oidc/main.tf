@@ -96,7 +96,18 @@ data "aws_iam_policy_document" "terraform_permissions" {
     ]
     resources = ["arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/*-exec-role", "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/*-task-role"]
   }
-
+  statement {
+    sid    = "OidcProviderManagement"
+    effect = "Allow"
+    actions = [
+      "iam:GetOpenIDConnectProvider",
+      "iam:CreateOpenIDConnectProvider",
+      "iam:TagOpenIDConnectProvider",
+      "iam:UpdateOpenIDConnectProviderThumbprint",
+      "iam:DeleteOpenIDConnectProvider",
+    ]
+    resources = ["arn:aws:iam::${data.aws_caller_identity.current.account_id}:oidc-provider/token.actions.githubusercontent.com"]
+  }
   statement {
     sid       = "EcrRepoManagement"
     effect    = "Allow"

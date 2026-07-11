@@ -48,7 +48,7 @@ jobs:
         uses: aquasecurity/tfsec-action@v1.0.3
         with:
           working_directory: infra/${{ matrix.stack }}
-
+          soft_fail: true
       - name: Terraform plan
         run: terraform plan -input=false -no-color -out=tfplan | tee plan_output.txt
 

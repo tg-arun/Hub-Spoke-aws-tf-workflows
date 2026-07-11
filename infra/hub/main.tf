@@ -86,6 +86,7 @@ module "iam_oidc" {
 
   terraform_role_name = "gha-terraform-role"
   deploy_role_name    = "gha-deploy-role"
+  terraform_allowed_refs = ["ref:refs/heads/main", "pull_request"]
 
   state_bucket_arn     = local.state_bucket_arn
   state_lock_table_arn = local.state_lock_table_arn

@@ -221,9 +221,8 @@ data "aws_iam_policy_document" "deploy_permissions" {
     sid       = "EcsUpdateServiceScoped"
     effect    = "Allow"
     actions   = ["ecs:UpdateService"]
-    resources = ["${var.ecs_cluster_arn}/*"]
+    resources = [var.ecs_service_arn_pattern]
   }
-
   statement {
     sid       = "PassTaskRolesOnly"
     effect    = "Allow"

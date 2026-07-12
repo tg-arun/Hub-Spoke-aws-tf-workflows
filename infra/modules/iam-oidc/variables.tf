@@ -64,6 +64,10 @@ variable "ecs_cluster_arn" {
   type        = string
 }
 
+variable "ecs_service_arn_pattern" {
+  description = "ARN pattern matching ECS service resources (arn:...:service/<cluster>/*), used to scope ecs:UpdateService. Distinct from ecs_cluster_arn since ECS service ARNs use a service/ prefix, not cluster/."
+  type        = string
+}
 variable "ecs_task_role_arns" {
   description = "ARNs of the ECS task/execution roles the deploy role needs iam:PassRole on (scoped, not wildcarded)."
   type        = list(string)

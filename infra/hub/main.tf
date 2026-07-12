@@ -19,7 +19,8 @@ locals {
     "arn:aws:ecr:${var.region}:${data.aws_caller_identity.current.account_id}:repository/${var.project}-service-b",
   ]
 
-  ecs_cluster_arn = "arn:aws:ecs:${var.region}:${data.aws_caller_identity.current.account_id}:cluster/${var.project}-spoke-cluster"
+  ecs_cluster_arn         = "arn:aws:ecs:${var.region}:${data.aws_caller_identity.current.account_id}:cluster/${var.project}-spoke-cluster"
+  ecs_service_arn_pattern = "arn:aws:ecs:${var.region}:${data.aws_caller_identity.current.account_id}:service/${var.project}-spoke-cluster/*"
 
   ecs_task_role_arns = [
     "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/${var.project}-service-a-exec-role",
@@ -88,11 +89,12 @@ module "iam_oidc" {
   deploy_role_name       = "gha-deploy-role"
   terraform_allowed_refs = ["ref:refs/heads/main", "pull_request"]
 
-  state_bucket_arn     = local.state_bucket_arn
-  state_lock_table_arn = local.state_lock_table_arn
-  ecr_repository_arns  = local.ecr_repo_arns
-  ecs_cluster_arn      = local.ecs_cluster_arn
-  ecs_task_role_arns   = local.ecs_task_role_arns
+  state_bucket_arn        = local.state_bucket_arn
+  state_lock_table_arn    = local.state_lock_table_arn
+  ecr_repository_arns     = local.ecr_repo_arns
+  ecs_cluster_arn         = local.ecs_cluster_arn
+  ecs_service_arn_pattern = local.ecs_service_arn_pattern
+  ecs_task_role_arns      = local.ecs_task_role_arns
 
   tags = var.tags
 }

@@ -113,13 +113,13 @@ jobs:
 
       - run: terraform init -input=false
 
-      - name: Plan (scoped to service-a's target group + listener rule)
-        id: plan
+      # Idempotent: no-op if the routing config hasn't changed.
+      # Scoped with -target so an app deploy never triggers a full infra apply.
+      - name: Sync ALB target group + listener rule for service-a
         run: |
-          terraform plan -input=false -detailed-exit-code \
+          terraform apply -input=false -auto-approve \
             -target='module.alb.aws_lb_target_group.this["service-a"]' \
-            -target='module.alb.aws_lb_listener_rule.http_path["service-a"]' \
-            -out=tfplan || echo "exitcode=$?" >> "$GITHUB_OUTPUT"
+            -target='module.alb.aws_lb_listener_rule.http_path["service-a"]'
 
       - name: Apply if routing config changed
         if: steps.plan.outputs.exitcode == '2'
